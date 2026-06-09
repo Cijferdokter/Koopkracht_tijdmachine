@@ -2,7 +2,7 @@ import React, { useState, useMemo } from "react";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
-import logo from "./logo.png";
+import logo from "./logo.svg";
 
 // ---------------------------------------------------------------------------
 // Huisstijl Cijferdokter
@@ -245,7 +245,7 @@ export default function App() {
           <img
             src={logo}
             alt="Cijferdokter"
-            style={{ height: 32, width: "auto", display: "block", marginBottom: 12 }}
+            style={{ height: 30, width: "auto", display: "block", marginLeft: "auto", marginBottom: 12 }}
           />
           <h1 style={{ color: ROZEROOD, margin: "0 0 4px", fontSize: 26 }}>
             Koopkracht-tijdmachine
