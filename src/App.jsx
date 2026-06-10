@@ -191,6 +191,30 @@ export default function App() {
   const yTicks = maakTicks(maxWaarde);
   const yMax = yTicks[yTicks.length - 1];
 
+  const laatsteIndex = grafiekData.length - 1;
+
+  // Label dat alleen bij het laatste datapunt van een lijn verschijnt.
+  // pct = percentage, kleur = tekstkleur. Wordt per Line meegegeven.
+  function maakEindLabel(pct, kleur) {
+    return function EindLabel(props) {
+      const { x, y, index } = props;
+      if (index !== laatsteIndex || x == null || y == null) return null;
+      const tekst = (pct >= 0 ? "+" : "") + pct.toFixed(1).replace(".", ",") + "%";
+      return (
+        <text
+          x={x - 6}
+          y={y + 16}
+          textAnchor="end"
+          fontSize={13}
+          fontWeight="bold"
+          fill={kleur}
+        >
+          {tekst}
+        </text>
+      );
+    };
+  }
+
   const kiesJaar = (j) => {
     setStartJaar(j);
     const ym = `${j}-${String(startMaandNr).padStart(2, "0")}`;
@@ -421,7 +445,7 @@ export default function App() {
 
             <div style={card}>
               <ResponsiveContainer width="100%" height={320}>
-                <LineChart data={grafiekData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                <LineChart data={grafiekData} margin={{ top: 10, right: 70, left: 0, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e3e8ec" />
                   <XAxis
                     dataKey="maand"
@@ -440,9 +464,23 @@ export default function App() {
                   />
                   <Tooltip formatter={(v) => euro(v)} labelStyle={{ color: DONKERGRIJS }} />
                   <Legend wrapperStyle={{ fontSize: 13 }} />
-                  <Line type="monotone" dataKey="Portfolio" stroke={ROZEROOD} strokeWidth={3} dot={false} />
+                  <Line
+                    type="monotone"
+                    dataKey="Portfolio"
+                    stroke={ROZEROOD}
+                    strokeWidth={3}
+                    dot={false}
+                    label={maakEindLabel(res.winstPct, res.winstPct >= 0 ? "#2e9e5b" : "#c0392b")}
+                  />
                   <Line type="monotone" dataKey="Netto inleg" stroke={DONKERGRIJS} strokeWidth={2} dot={false} strokeDasharray="5 4" />
-                  <Line type="monotone" dataKey="Spaargeld (koopkracht)" stroke="#c0392b" strokeWidth={2} dot={false} />
+                  <Line
+                    type="monotone"
+                    dataKey="Spaargeld (koopkracht)"
+                    stroke="#c0392b"
+                    strokeWidth={2}
+                    dot={false}
+                    label={maakEindLabel(-res.koopkrachtVerliesPct, "#c0392b")}
+                  />
                 </LineChart>
               </ResponsiveContainer>
             </div>
